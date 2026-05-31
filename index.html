@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<!-- HTML5 document -->
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Character encoding -->
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Responsive scaling -->
+
+  <title>Home</title>
+  <!-- Browser tab title -->
+
+  <link rel="stylesheet" href="style.css" />
+  <!-- Links the shared stylesheet -->
+</head>
+
+<body>
+  <!-- SECURITY CHECK -->
+  <script>
+    // Check whether the browser has a "loggedIn" value stored
+    if (localStorage.getItem("loggedIn") !== "true") {
+      // If not logged in, send the user back to the login page
+      window.location.href = "login.html";
+    }
+  </script>
+
+  <header class="site-header">
+    <!-- Top header section used on all main pages -->
+
+    <div>
+      <h1>JAMEEL'S CYBER TOOL</h1>
+      <!-- Website name -->
+
+      <p class="subtitle">
+        An educational platform for learning, using, and understanding the tool
+      </p>
+      <!-- Small supporting subtitle -->
+    </div>
+
+    <nav class="navbar">
+      <!-- Navigation bar for moving between pages -->
+
+      <a href="index.html">Home</a>
+      <a href="learning.html">Learning</a>
+      <a href="download.html">Download Tool</a>
+      <a href="tutorial.html">Tutorial</a>
+      <a href="quiz.html">Quiz</a>
+      <a href="forum.html">Forum</a>
+      <a href="jobs.html">Jobs</a>
+      <a href="reports.html">Reports</a>
+
+      <button class="logout-btn" onclick="logout()">Logout</button>
+      <!-- Calls the logout() function from script.js -->
+    </nav>
+  </header>
+
+  <main class="page-container">
+    <!-- Main page content wrapper -->
+
+    <section class="hero">
+      <!-- Intro section at the top of the home page -->
+
+      <h2>Welcome to Jameel’s Cyber Tool</h2>
+
+      <p>
+        Hello and welcome. My name is Jameel, and this platform has been created as part
+        of my project to combine a practical cybersecurity tool with an educational web
+        interface. The purpose of this website is to give users a simple and structured
+        space where they can access the tool, learn how it works, test their knowledge,
+        and engage with the features of the platform.
+      </p>
+
+      <p>
+        This website is designed to support the full learning process. Users can download
+        the tool, read a step-by-step tutorial, complete quiz questions, and take part in
+        the forum section. The overall aim is to make the system easy to use, informative,
+        and suitable for demonstrating how a technical tool can be integrated into a wider
+        educational platform.
+      </p>
+    </section>
+
+    <section class="card-grid">
+      <!-- Grid layout holding feature cards -->
+
+      <!-- LEARNING CENTRE CARD -->
+      <div class="card">
+        <h3>Learning Centre</h3>
+
+        <p>
+          Read educational cybersecurity content covering networking,
+          penetration testing, ethical hacking, and security concepts.
+        </p>
+
+        <a class="card-btn" href="learning.html">Open</a>
+      </div>
+
+      <!-- DOWNLOAD TOOL CARD -->
+      <div class="card">
+        <h3>Download Tool</h3>
+        <p>Access the downloadable tool and review its purpose and intended use.</p>
+        <a class="card-btn" href="download.html">Open</a>
+      </div>
+
+      <!-- TUTORIAL CARD -->
+      <div class="card">
+        <h3>Tool Tutorial</h3>
+        <p>Read the step-by-step guide explaining how the tool is used correctly.</p>
+        <a class="card-btn" href="tutorial.html">Open</a>
+      </div>
+
+      <!-- QUIZ CARD -->
+      <div class="card">
+        <h3>Knowledge Quiz</h3>
+        <p>Complete questions that increase in difficulty and test your understanding.</p>
+        <a class="card-btn" href="quiz.html">Open</a>
+      </div>
+
+      <!-- FORUM CARD -->
+      <div class="card">
+        <h3>Forum</h3>
+        <p>Post comments and take part in the discussion area with other users.</p>
+        <a class="card-btn" href="forum.html">Open</a>
+      </div>
+    </section>
+
+    <section class="single-card" style="margin-top: 20px;">
+      <!-- Extra information section -->
+
+      <h2>Platform Goals</h2>
+
+      <ul>
+        <li>Provide a clear and simple educational interface</li>
+        <li>Allow users to download and explore the tool</li>
+        <li>Support learning through tutorials and quizzes</li>
+        <li>Demonstrate how tool output can connect to a website workflow</li>
+        <li>Provide a foundation for a more advanced secure system later</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+  <!-- Loads shared JavaScript functions -->
+</body>
+</html>

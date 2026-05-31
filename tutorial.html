@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Tutorial</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <script>
+    if (localStorage.getItem("loggedIn") !== "true") {
+      window.location.href = "login.html";
+    }
+  </script>
+
+  <header class="site-header">
+    <div>
+      <h1>CYBERLEARN</h1>
+      <p class="subtitle">Interactive toolkit tutorial</p>
+    </div>
+
+    <nav class="navbar">
+      <a href="index.html">Home</a>
+      <a href="learning.html">Learning</a>
+      <a href="jobs.html">Jobs</a>
+      <a href="reports.html">Reports</a>
+      <a href="download.html">Download Tool</a>
+      <a href="tutorial.html">Tutorial</a>
+      <a href="quiz.html">Quiz</a>
+      <a href="forum.html">Forum</a>
+
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </nav>
+  </header>
+
+  <main class="page-container">
+
+    <section class="single-card lesson-slide active">
+      <h2>Tool Tutorial Overview</h2>
+
+      <p>
+        This tutorial explains how to use Jameel’s Cyber Tool and what each
+        module inside the toolkit does.
+      </p>
+
+      <p>
+        The tool is designed for educational and authorised cybersecurity
+        testing only. It helps users understand scanning, services, banners,
+        processes, file hashing, and report handling.
+      </p>
+
+      <div class="warning-box">
+        Only use this tool on systems you own or have permission to test.
+      </div>
+    </section>
+
+    <section class="single-card lesson-slide">
+      <h2>Step 1 - Opening the Tool</h2>
+
+      <p>
+        First, download the toolkit ZIP file from the Download Tool page.
+        Extract the ZIP folder, then open the extracted folder in Visual Studio Code.
+      </p>
+
+      <div class="code-box">
+        File → Open Folder
+      </div>
+
+      <p>
+        Once the folder is open, press the Run button in Visual Studio Code.
+        The graphical toolkit window should open.
+      </p>
+    </section>
+
+    <section class="single-card lesson-slide">
+      <h2>Port Scanner</h2>
+
+      <p>
+        The Port Scanner checks whether a port, or a range of ports, is open on
+        a target host. This helps users identify which network services may be
+        exposed.
+      </p>
+
+      <p>
+        The key part of the code is:
+      </p>
+
+      <div class="code-box">
+def scan_ports(host, ports_text):
+      </div>
+
+      <p>
+        The scanner uses a socket connection test. If the connection succeeds,
+        the port is treated as open.
+      </p>
+
+      <div class="code-box">
+result = s.connect_ex((host, port))
+return result == 0
+      </div>
+
+      <p>
+        The function returns the target and a list of open ports.
+      </p>
+
+      <div class="warning-box">
+        Open ports are not automatically vulnerabilities, but they show what
+        services may be reachable.
+      </div>
+    </section>
+
+    <section class="single-card lesson-slide">
+      <h2>Service Checker</h2>
+
+      <p>
+        The Service Checker maps common port numbers to likely service names.
+        For example, port 22 is usually SSH, port 80 is HTTP, and port 443 is HTTPS.
+      </p>
+
+      <div class="code-box">
+def get_service_name(port):
+      </div>
+
+      <p>
+        The module uses a dictionary of common ports and services.
+      </p>
+
+      <div class="code-box">
+22: "SSH"
+80: "HTTP"
+443: "HTTPS"
+3389: "RDP"
+      </div>
+
+      <p>
+        This helps users understand what a detected open port may be used for.
+        If the port is not in the dictionary, the tool returns “Unknown”.
+      </p>
+    </section>
+
+    <section class="single-card lesson-slide">
+      <h2>Banner Grabber</h2>
+
+      <p>
+        The Banner Grabber connects to a target service and tries to read
+        information sent back by that service.
+      </p>
+
+      <div class="code-box">
+def grab_banner(host, port, timeout=2):
+      </div>
+
+      <p>
+        For web ports such as 80, 8080, and 8000, the tool sends a simple HTTP
+        HEAD request.
+      </p>
+
+      <div class="code-box">
+request = "HEAD / HTTP/1.0\r\n\r\n"
+s.send(request.encode())
+      </div>
+
+      <p>
+        The important command that receives the banner is:
+      </p>
+
+      <div class="code-box">
+banner = s.recv(1024)
+      </div>
+
+      <p>
+        Banners can sometimes reveal software names, versions, or service details.
+      </p>
+
+      <div class="warning-box">
+        Exposed banner information can help attackers during reconnaissance,
+        so unnecessary banner exposure should be reduced.
+      </div>
+    </section>
+
+    <section class="single-card lesson-slide">
+      <h2>Process Viewer</h2>
+
+      <p>
+        The Process Viewer lists running processes on the local machine. This
+        helps users understand what applications and background services are active.
+      </p>
+
+      <div class="code-box">
+def list_processes():
+      </div>
+
+      <p>
+        The main command loops through running processes and collects the process
+        ID and process name.
+      </p>
+
+      <div class="code-box">
+for process in psutil.process_iter(["pid", "name"]):
+      </div>
+
+      <p>
+        This module can help identify suspicious or unfamiliar processes during
+        basic system review.
+      </p>
+    </section>
+
+    <section class="single-card lesson-slide">
+      <h2>File Hasher</h2>
+
+      <p>
+        The File Hasher creates a cryptographic hash for a selected file.
+        Hashes are useful because even a small change to a file will produce
+        a different hash value.
+      </p>
+
+      <div class="code-box">
+def hash_file(file_path, algorithm="sha256"):
+      </div>
+
+      <p>
+        The tool reads the file in chunks instead of loading the full file at once.
+        This is better for larger files.
+      </p>
+
+      <div class="code-box">
+chunk = file.read(4096)
+hash_object.update(chunk)
+      </div>
+
+      <p>
+        The final hash is produced using:
+      </p>
+
+      <div class="code-box">
+hash_object.hexdigest()
+      </div>
+
+      <p>
+        File hashing is useful for checking integrity, detecting modification,
+        and supporting digital evidence handling.
+      </p>
+    </section>
+
+    <section class="single-card lesson-slide">
+      <h2>Report Viewer</h2>
+
+      <p>
+        The Report Viewer allows users to open and review reports generated by
+        the tool.
+      </p>
+
+      <p>
+        Reports are saved locally inside the tool folder, usually inside a folder
+        called:
+      </p>
+
+      <div class="code-box">
+reports
+      </div>
+
+      <p>
+        An example report name may look like:
+      </p>
+
+      <div class="code-box">
+reports/report_88_20260524_211612.json
+      </div>
+
+      <p>
+        These reports may contain scan results, detected open ports, service
+        information, banner output, hashes, and other generated findings.
+      </p>
+    </section>
+
+    <section class="single-card lesson-slide">
+      <h2>Upload Report</h2>
+
+      <p>
+        The Upload Report feature demonstrates how a generated report could be
+        sent to a future web platform.
+      </p>
+
+      <p>
+        The upload window includes an API key field. An API key is like a secret
+        access code that a real backend system would use to confirm the tool is
+        allowed to upload data.
+      </p>
+
+      <p>
+        In the current GitHub Pages version, reports are not permanently uploaded
+        because GitHub Pages is a static website and does not include a backend
+        database or file storage system.
+      </p>
+
+      <div class="warning-box">
+        This upload feature is currently a prototype workflow. A full version
+        would require a backend API, secure authentication, and database or cloud
+        storage.
+      </div>
+    </section>
+
+    <section class="single-card lesson-slide">
+      <h2>Ethical Usage</h2>
+
+      <p>
+        This toolkit should only be used in authorised environments. The purpose
+        of the tool is to support learning, awareness, and safe cybersecurity
+        practice.
+      </p>
+
+      <ul>
+        <li>Do not scan systems without permission.</li>
+        <li>Do not attempt to misuse discovered services.</li>
+        <li>Use results for learning, reporting, or defence.</li>
+        <li>Store reports responsibly.</li>
+      </ul>
+
+      <div class="warning-box">
+        Unauthorised testing may be illegal.
+      </div>
+    </section>
+
+    <p id="lessonProgress" class="lesson-progress"></p>
+
+    <div class="lesson-controls">
+      <button onclick="previousLessonSlide()">Previous</button>
+      <button onclick="nextLessonSlide()">Next</button>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      Jameel's Cyber Tool © 2026 | Educational Cybersecurity Platform
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Character encoding -->
+  <meta charset="UTF-8" />
+
+  <!-- Responsive layout for phones/tablets -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Browser tab title -->
+  <title>Learning Centre</title>
+
+  <!-- Links the CSS stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <script>
+    // Protect page from users who are not logged in
+    if (localStorage.getItem("loggedIn") !== "true") {
+      window.location.href = "login.html";
+    }
+  </script>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div>
+      <h1>CYBERLEARN</h1>
+      <p class="subtitle">Interactive learning centre</p>
+    </div>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar">
+      <a href="index.html">Home</a>
+      <a href="learning.html">Learning</a>
+      <a href="download.html">Download Tool</a>
+      <a href="tutorial.html">Tutorial</a>
+      <a href="quiz.html">Quiz</a>
+      <a href="forum.html">Forum</a>
+      <a href="jobs.html">Jobs</a>
+
+      <!-- Logout button calls logout() from script.js -->
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </nav>
+  </header>
+
+  <!-- MAIN PAGE CONTENT -->
+  <main class="page-container">
+
+    <!-- INTRODUCTION SECTION -->
+    <section class="single-card">
+      <h2>Learning Centre</h2>
+
+      <p>
+        Welcome to the interactive learning centre. This area is designed to help
+        users build cybersecurity knowledge step by step through separate learning
+        modules instead of one long page.
+      </p>
+
+      <p>
+        Each topic opens as its own lesson page with structured content, examples,
+        and navigation buttons. Users can move through the material at their own
+        pace before attempting quizzes or using the downloadable tool.
+      </p>
+    </section>
+
+    <!-- TOPIC SELECTION CARDS -->
+    <section class="card-grid">
+
+      <!-- CYBERSECURITY BASICS CARD -->
+      <div class="card">
+        <h3>Cybersecurity Basics</h3>
+
+        <p>
+          Learn the foundations of cybersecurity, including threats, password
+          security, the CIA Triad, and ethical hacking.
+        </p>
+
+        <a class="card-btn" href="cybersecurity-basics.html">
+          Open Lesson
+        </a>
+      </div>
+
+      <!-- NETWORKING BASICS CARD -->
+      <div class="card">
+        <h3>Networking Basics</h3>
+
+        <p>
+          Learn how networks work, including IP addresses, ports, protocols,
+          DNS, firewalls, and network scanning concepts.
+        </p>
+
+        <a class="card-btn" href="networking-basics.html">
+          Open Lesson
+        </a>
+      </div>
+
+      <!-- PENETRATION TESTING CARD -->
+      <div class="card">
+        <h3>Penetration Testing</h3>
+
+        <p>
+          Learn the penetration testing process, including scope,
+          reconnaissance, scanning, analysis, reporting, and remediation.
+        </p>
+
+        <a class="card-btn" href="penetration-testing.html">
+          Open Lesson
+        </a>
+      </div>
+
+      <!-- WEB SECURITY CARD -->
+      <div class="card">
+        <h3>Web Security</h3>
+
+        <p>
+          Learn about authentication, authorisation, session handling, input
+          validation, HTTPS, and common web application risks.
+        </p>
+
+        <a class="card-btn" href="web-security.html">
+          Open Lesson
+        </a>
+      </div>
+
+      <!-- DEFENSIVE SECURITY CARD -->
+      <div class="card">
+        <h3>Defensive Security</h3>
+
+        <p>
+          Learn how organisations defend systems using firewalls, antivirus,
+          logging, monitoring, patching, backups, and incident response.
+        </p>
+
+        <a class="card-btn" href="defensive-security.html">
+          Open Lesson
+        </a>
+      </div>
+
+      <!-- KEY TERMS CARD -->
+      <div class="card">
+        <h3>Cybersecurity Key Terms</h3>
+
+        <p>
+          Review important cybersecurity terms such as vulnerability, exploit,
+          threat, risk, patching, reconnaissance, and remediation.
+        </p>
+
+        <a class="card-btn" href="key-terms.html">
+          Open Lesson
+        </a>
+      </div>
+
+    </section>
+
+    <!-- STUDY GUIDANCE SECTION -->
+    <section class="single-card" style="margin-top: 20px;">
+      <h2>Recommended Study Path</h2>
+
+      <p>
+        For the best learning experience, users should complete the lessons in
+        the order below. This helps build knowledge gradually from basic concepts
+        to more technical cybersecurity topics.
+      </p>
+
+      <ol>
+        <li>Cybersecurity Basics</li>
+        <li>Networking Basics</li>
+        <li>Penetration Testing</li>
+        <li>Web Security</li>
+        <li>Defensive Security</li>
+        <li>Cybersecurity Key Terms</li>
+      </ol>
+    </section>
+
+    <!-- PLATFORM NOTE SECTION -->
+    <section class="single-card" style="margin-top: 20px;">
+      <h2>How This Supports the Platform</h2>
+
+      <p>
+        The learning centre supports the rest of the website by preparing users
+        before they download the tool, complete quizzes, or read cybersecurity
+        reports. This makes the platform more educational and easier to follow.
+      </p>
+
+      <p>
+        In a future version, this section could include completion tracking,
+        progress bars, interactive questions, and saved learning progress.
+      </p>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <p>
+      Jameel's Cyber Tool © 2026 | Educational Cybersecurity Platform
+    </p>
+  </footer>
+
+  <!-- Loads JavaScript functions -->
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<!-- Defines this document as a HTML5 webpage -->
+
+<html lang="en">
+<head>
+  <!-- Stores page settings and metadata -->
+
+  <meta charset="UTF-8" />
+  <!-- Allows standard character encoding -->
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Makes the page responsive on mobile devices -->
+
+  <title>Quiz Centre</title>
+  <!-- Text shown in browser tab -->
+
+  <link rel="stylesheet" href="style.css" />
+  <!-- Links the external CSS stylesheet -->
+</head>
+
+<body>
+
+  <script>
+    // SECURITY CHECK
+    // Prevents users from accessing the page unless logged in
+
+    if (localStorage.getItem("loggedIn") !== "true") {
+      // Redirect unauthorised users back to login page
+      window.location.href = "login.html";
+    }
+  </script>
+
+  <!-- WEBSITE HEADER -->
+  <header class="site-header">
+
+    <div>
+      <!-- Main website title -->
+      <h1>CYBERLEARN</h1>
+
+      <!-- Small subtitle under title -->
+      <p class="subtitle">Quiz centre</p>
+    </div>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar">
+
+      <!-- Navigation links to other pages -->
+      <a href="index.html">Home</a>
+      <a href="download.html">Download Tool</a>
+      <a href="tutorial.html">Tutorial</a>
+      <a href="quiz.html">Quiz</a>
+      <a href="forum.html">Forum</a>
+      <a href="jobs.html">Jobs</a>
+
+      <!-- Logout button calls logout() function from script.js -->
+      <button class="logout-btn" onclick="logout()">Logout</button>
+
+    </nav>
+  </header>
+
+  <!-- MAIN PAGE CONTENT -->
+  <main class="page-container">
+
+    <!-- Main quiz selection section -->
+    <section class="single-card">
+
+      <!-- Page heading -->
+      <h2>Quiz Centre</h2>
+
+      <!-- Introductory paragraph -->
+      <p>
+        Choose whether you want to complete a pre-made quiz
+        or create your own custom quiz.
+      </p>
+
+      <!-- Grid layout holding both quiz options -->
+      <div class="card-grid">
+
+        <!-- PRE-MADE QUIZ CARD -->
+        <div class="card">
+
+          <h3>Pre-made Quiz</h3>
+
+          <p>
+            Test your knowledge using built-in questions
+            with easy, medium, and hard levels.
+          </p>
+
+          <!-- Button linking to pre-made quiz page -->
+          <a class="card-btn" href="premade-quiz.html">
+            Start Pre-made Quiz
+          </a>
+
+        </div>
+
+        <!-- CREATE QUIZ CARD -->
+        <div class="card">
+
+          <h3>Create Your Own Quiz</h3>
+
+          <p>
+            Build a custom quiz by adding your own questions,
+            answer options, and correct answers.
+          </p>
+
+          <!-- Button linking to custom quiz creator -->
+          <a class="card-btn" href="create-quiz.html">
+            Create Quiz
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Loads external JavaScript file -->
+  <script src="script.js"></script>
+
+</body>
+</html>
